@@ -250,8 +250,11 @@ body.taxi #bMenu{top:calc(208px + env(safe-area-inset-top))}body.taxi #bAEB{top:
   /* 開始畫面（已取消 PIN）：撳「開始」就入遊戲 */
   var g=document.getElementById('pinGate'),b=document.getElementById('pinBtn');
   try{ window.LEGAL_ZH=document.getElementById('pinLegalZh').innerHTML; window.LEGAL_EN=document.getElementById('pinLegalEn').innerHTML; }catch(e){}
-  b.onclick=function(){ g.remove(); };
-  document.addEventListener('keydown',function k(e){ if(e.key==='Enter'&&document.getElementById('pinGate')){ document.removeEventListener('keydown',k); g.remove(); } });
+  /* 同一個分頁內轉地圖會重新載入：撳過一次「開始」就唔再顯示，直到關咗分頁 */
+  function go(){ try{ sessionStorage.setItem('a188.started','1'); }catch(e){} g.remove(); }
+  try{ if(sessionStorage.getItem('a188.started')==='1'){ g.remove(); return; } }catch(e){}
+  b.onclick=go;
+  document.addEventListener('keydown',function k(e){ if(e.key==='Enter'&&document.getElementById('pinGate')){ document.removeEventListener('keydown',k); go(); } });
 })();
 </script>
 
